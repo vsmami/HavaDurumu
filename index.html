@@ -1,11 +1,7 @@
-
-
 <!DOCTYPE html>
 <html lang="tr">
 
 <head>
-    
-    <meta name="google-site-verification" content="M6M372ptfngxM-rQ3yDlASF2WvST8UePw3bndYLloBw" />
 
     <meta charset="UTF-8">
 
@@ -14,13 +10,38 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Hava Durumu | Anlık, Saatlik ve 7 Günlük Tahmin</title>    <meta name="description" content="Türkiye ve dünyadaki şehirler için güncel hava durumu, saatlik ve 7 günlük tahminler, yağış, sıcaklık ve uydu haritaları.">    <meta name="robots" content="index,follow,max-image-preview:large">    <link rel="canonical" href="https://vsmami.github.io/HavaDurumu/">    <meta property="og:type" content="website">    <meta property="og:locale" content="tr_TR">    <meta property="og:title" content="Hava Durumu | Anlık ve 7 Günlük Tahmin">    <meta property="og:description" content="Şehirler için güncel hava durumu, detaylı tahminler ve hava haritaları.">    <meta property="og:url" content="https://vsmami.github.io/HavaDurumu/">    <meta name="twitter:card" content="summary">    <meta name="twitter:title" content="Hava Durumu | Anlık ve 7 Günlük Tahmin">    <meta name="twitter:description" content="Şehirler için güncel hava durumu ve detaylı tahminler."> 
+    <title>Hava Durumu | Güncel, Saatlik ve 7 Günlük Tahmin</title>
+
+    <meta name="description" content="Şehrinin güncel hava durumunu, hissedilen sıcaklığı, saatlik ve 7 günlük tahmini, yağış olasılığını ve hava haritasını incele.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://vsmami.github.io/HavaDurumu/">
+    <meta name="theme-color" content="#0b1b2b">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vsmami.github.io/HavaDurumu/">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Hava Durumu">
+    <meta property="og:title" content="Hava Durumu | Güncel, Saatlik ve 7 Günlük Tahmin">
+    <meta property="og:description" content="Şehrinin güncel hava durumunu, saatlik ve 7 günlük tahmini, yağış ve hava haritası katmanlarıyla takip et.">
+    <meta name="twitter:card" content="summary">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hava Durumu",
+      "url": "https://vsmami.github.io/HavaDurumu/",
+      "description": "Şehirler için güncel hava durumu, saatlik ve 7 günlük tahmin, yağış bilgisi ve hava haritası.",
+      "applicationCategory": "WeatherApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "tr-TR"
+    }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <link
         rel="stylesheet"
-        href="style.css?v=weather-living-mobile-v7-20261002"
+        href="style.css?v=weather-mobile-tabs-20261002"
     >
 
     <link
@@ -29,7 +50,7 @@
         crossorigin=""
     >
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hava Durumu","url":"https://vsmami.github.io/HavaDurumu/","applicationCategory":"WeatherApplication","operatingSystem":"Any","description":"Türkiye ve dünyadaki şehirler için güncel hava durumu, saatlik ve 7 günlük tahminler, yağış, sıcaklık ve uydu haritaları.","inLanguage":"tr"}</script></head>
+</head>
 
 
 <body>
@@ -180,11 +201,16 @@
             </h2>
 
             <p>
-                Bir şehir adı yaz veya konumunu kullan.</p><p>Türkiye ve dünyadaki şehirler için anlık hava durumu, saatlik ve 7 günlük tahminler, yağış haritaları ve hava kalitesi bilgilerini görüntüle.</p>
+                Bir şehir adı yaz veya konumunu kullan.
+            </p>
 
             <p>
                 Sıcaklık, yağış, rüzgâr, hava kalitesi,
                 güneş, ay ve daha fazlasını görüntüle.
+            </p>
+
+            <p>
+                Saatlik ve 7 günlük hava tahminini incele; yağış, sıcaklık ve bulut katmanlarını haritada görüntüle.
             </p>
 
         </section>
@@ -243,13 +269,23 @@
             </section>
 
 
-            <!-- =================================================
-                 AKILLI METEOROLOJİK UYARILAR
+              <nav class="mobile-tabs" id="mobileWeatherTabs" aria-label="Hava durumu bölümleri">
+                 <button type="button" class="active" data-mobile-tab="general" aria-pressed="true">Genel</button>
+                 <button type="button" data-mobile-tab="forecast" aria-pressed="false">Tahmin</button>
+                 <button type="button" data-mobile-tab="atmosphere" aria-pressed="false">Atmosfer</button>
+                 <button type="button" data-mobile-tab="wind" aria-pressed="false">Rüzgâr</button>
+                 <button type="button" data-mobile-tab="sun-moon" aria-pressed="false">Güneş &amp; Ay</button>
+                 <button type="button" data-mobile-tab="map" aria-pressed="false">Harita</button>
+              </nav>
+
+              <!-- =================================================
+                  AKILLI METEOROLOJİK UYARILAR
             ================================================== -->
 
             <div
                 id="weatherAlertsContainer"
                 class="weather-alerts-container"
+                data-mobile-tab-panel="general"
                 role="region"
                 aria-label="Meteorolojik Uyarılar"
                 hidden
@@ -260,10 +296,10 @@
                  ANA HAVA
             ================================================== -->
 
-            <div class="main-grid">
+            <div class="main-grid" data-mobile-tab-panel="general forecast">
 
 
-                <section class="weather-box current-box">
+                <section class="weather-box current-box" data-mobile-tab-panel="general">
 
                     <div class="box-title">
                         Şu an
@@ -423,7 +459,7 @@
                      7 GÜN
                 ================================================== -->
 
-                <section class="weather-box forecast-box">
+                <section class="weather-box forecast-box" data-mobile-tab-panel="forecast">
 
                     <div class="box-title">
                         7 Günlük Tahmin
@@ -444,7 +480,7 @@
                  BUGÜN NE GİYSEM & YAŞAM REHBERİ
             ================================================== -->
 
-            <section class="weather-box lifestyle-box" id="lifestyleBox" aria-labelledby="lifestyleTitle">
+            <section class="weather-box lifestyle-box" id="lifestyleBox" data-mobile-tab-panel="general" aria-labelledby="lifestyleTitle">
 
                 <div class="lifestyle-header">
                     <div>
@@ -580,7 +616,7 @@
             </section>
 
 
-            <section class="weather-box minute-rain-box" aria-labelledby="minuteRainTitle">
+            <section class="weather-box minute-rain-box" data-mobile-tab-panel="general" aria-labelledby="minuteRainTitle">
                 <div class="minute-rain-heading">
                     <div>
                         <div class="box-title" id="minuteRainTitle">Yakın Saatlerde Yağış</div>
@@ -597,7 +633,7 @@
                  ATMOSFER
             ================================================== -->
 
-            <section class="weather-box atmosphere-box">
+            <section class="weather-box atmosphere-box" data-mobile-tab-panel="atmosphere">
 
                 <div class="box-title">
                     Atmosfer
@@ -733,7 +769,7 @@
                  RÜZGÂR
             ================================================== -->
 
-            <section class="weather-box wind-box">
+            <section class="weather-box wind-box" data-mobile-tab-panel="wind">
 
                 <div class="box-title">
                     Rüzgâr
@@ -814,7 +850,7 @@
                  SICAKLIK GRAFİĞİ
             ================================================== -->
 
-            <section class="weather-box temperature-chart-box">
+            <section class="weather-box temperature-chart-box" data-mobile-tab-panel="forecast">
 
                 <div class="box-title">
                     24 Saatlik Sıcaklık
@@ -833,7 +869,7 @@
                  24 SAAT
             ================================================== -->
 
-            <section class="weather-box hourly-box">
+            <section class="weather-box hourly-box" data-mobile-tab-panel="forecast">
 
                 <div class="box-title">
                     24 Saatlik Tahmin
@@ -852,7 +888,7 @@
                  GÜNEŞ
             ================================================== -->
 
-            <section class="weather-box sun-box">
+            <section class="weather-box sun-box" data-mobile-tab-panel="sun-moon">
 
                 <div class="box-title">
                     Güneş
@@ -939,7 +975,7 @@
                  AY
             ================================================== -->
 
-            <section class="weather-box moon-box">
+            <section class="weather-box moon-box" data-mobile-tab-panel="sun-moon">
 
                 <div class="box-title">
                     Ay
@@ -1010,7 +1046,7 @@
                  HARİTA
             ================================================== -->
 
-            <section class="weather-box map-box">
+            <section class="weather-box map-box" data-mobile-tab-panel="map">
 
                 <div class="map-header">
 
@@ -1069,22 +1105,6 @@
                 </div>
 
                 <div class="weather-map-toolbar">
-                    <div class="weather-layer-buttons" aria-label="Hava haritası katmanları">
-                        <button id="rainLayerButton" class="map-style-btn weather-layer-toggle" type="button" aria-pressed="false">🌧️ Yağış tahmini</button>
-                        <button id="cloudLayerButton" class="map-style-btn weather-layer-toggle" type="button" aria-pressed="false">☁️ Bulut</button>
-                        <button id="temperatureLayerButton" class="map-style-btn weather-layer-toggle" type="button" aria-pressed="false">🌡️ Sıcaklık</button>
-                        <button id="radarLayerButton" class="map-style-btn weather-layer-toggle" type="button" aria-pressed="false">📡 Geçmiş radar</button>
-                    </div>
-                    <div id="weatherForecastTimeline" class="weather-forecast-timeline" hidden>
-                        <button id="weatherForecastPlayButton" class="radar-play-button" type="button" aria-label="Tahmini oynat">▶</button>
-                        <input id="weatherForecastSlider" type="range" min="0" max="48" step="1" value="0" aria-label="Hava durumu tahmin saati">
-                        <span id="weatherForecastTime">Şimdi</span>
-                    </div>
-                    <div id="radarTimeline" class="radar-timeline" hidden>
-                        <button id="radarPlayButton" class="radar-play-button" type="button" aria-label="Radarı oynat">▶</button>
-                        <input id="radarFrameSlider" type="range" min="0" max="0" value="0" aria-label="Radar zamanı">
-                        <span id="radarFrameTime">Radar bekleniyor…</span>
-                    </div>
                     <div id="weatherSatelliteTimeline" class="weather-satellite-timeline" hidden>
                         <div class="weather-satellite-status-row">
                             <strong>☁️ Uydu bulut görüntüsü</strong>
@@ -1102,8 +1122,8 @@
                             <span>Kaynak: EUMETSAT GeoColour / NASA</span>
                         </div>
                     </div>
-                    <div id="weatherMapLegend" class="weather-map-legend" hidden></div>
-                    <div id="weatherMapStatus" class="weather-map-status" role="status" aria-live="polite"></div>
+
+
                 </div>
 
 
@@ -1119,7 +1139,7 @@
                  RADAR
             ================================================== -->
 
-            <section class="weather-box rain-radar-box">
+            <section class="weather-box rain-radar-box" data-mobile-tab-panel="map">
 
                 <div class="box-title">
                     Yağış Radarı
