@@ -41,7 +41,7 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=weather-mobile-tabs-20261002"
+        href="style.css?v=weather-dashboard-life-20261208"
     >
 
     <link
@@ -269,7 +269,7 @@
             </section>
 
 
-              <nav class="mobile-tabs" id="mobileWeatherTabs" aria-label="Hava durumu bölümleri">
+              <nav class="weather-section-tabs" id="mobileWeatherTabs" aria-label="Hava durumu bölümleri">
                  <button type="button" class="active" data-mobile-tab="general" aria-pressed="true">Genel</button>
                  <button type="button" data-mobile-tab="forecast" aria-pressed="false">Tahmin</button>
                  <button type="button" data-mobile-tab="atmosphere" aria-pressed="false">Atmosfer</button>
@@ -454,6 +454,75 @@
 
                 </section>
 
+                <section class="weather-box lifestyle-activities-box" data-mobile-tab-panel="general" aria-labelledby="lifestyleActivitiesTitle">
+<div class="lifestyle-activities">
+                    <div class="lifestyle-activities-header">
+                        <h4 id="lifestyleActivitiesTitle">Açık Hava & Günlük Yaşam Endeksi</h4>
+                        <span>10 puan üzerinden</span>
+                    </div>
+
+                    <div class="activities-grid">
+
+                        <div class="activity-card">
+                            <div class="activity-header">
+                                <span class="activity-icon">🏃‍♂️</span>
+                                <div class="activity-title-group">
+                                    <strong>Koşu & Açık Hava Sporu</strong>
+                                    <small id="actRunningTip">Değerlendiriliyor…</small>
+                                </div>
+                                <span id="actRunningScore" class="activity-score">--/10</span>
+                            </div>
+                            <div class="activity-bar-track">
+                                <div id="actRunningBar" class="activity-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-header">
+                                <span class="activity-icon">🚗</span>
+                                <div class="activity-title-group">
+                                    <strong>Araba Yıkama</strong>
+                                    <small id="actCarWashTip">Değerlendiriliyor…</small>
+                                </div>
+                                <span id="actCarWashScore" class="activity-score">--/10</span>
+                            </div>
+                            <div class="activity-bar-track">
+                                <div id="actCarWashBar" class="activity-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-header">
+                                <span class="activity-icon">🧺</span>
+                                <div class="activity-title-group">
+                                    <strong>Çamaşır Kurutma</strong>
+                                    <small id="actLaundryTip">Değerlendiriliyor…</small>
+                                </div>
+                                <span id="actLaundryScore" class="activity-score">--/10</span>
+                            </div>
+                            <div class="activity-bar-track">
+                                <div id="actLaundryBar" class="activity-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="activity-card">
+                            <div class="activity-header">
+                                <span class="activity-icon">🪟</span>
+                                <div class="activity-title-group">
+                                    <strong>Ev Havalandırma</strong>
+                                    <small id="actVentilationTip">Değerlendiriliyor…</small>
+                                </div>
+                                <span id="actVentilationScore" class="activity-score">--/10</span>
+                            </div>
+                            <div class="activity-bar-track">
+                                <div id="actVentilationBar" class="activity-bar-fill"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+</section>
+
 
                 <!-- =================================================
                      7 GÜN
@@ -472,6 +541,33 @@
                     ></div>
 
                 </section>
+
+<section class="weather-box minute-rain-box" data-mobile-tab-panel="forecast" aria-labelledby="minuteRainTitle">
+                <div class="minute-rain-heading">
+                    <div>
+                        <div class="box-title" id="minuteRainTitle">Yakın Saatlerde Yağış</div>
+                        <p class="minute-rain-subtitle">Önümüzdeki 2 saat · 15 dakikalık tahmin adımları</p>
+                    </div>
+                    <span class="minute-rain-badge">🌧️ Kısa vadeli</span>
+                </div>
+                <p id="minuteRainSummary" class="minute-rain-summary" aria-live="polite">Tahmin yükleniyor…</p>
+                <div id="minuteRainTimeline" class="minute-rain-timeline" aria-label="Önümüzdeki iki saatin yağış tahmini"></div>
+                <p class="minute-rain-note">Tahmin aralığı ve ayrıntı seviyesi konuma göre değişebilir.</p>
+            </section>
+
+<section class="weather-box temperature-chart-box" data-mobile-tab-panel="forecast">
+
+                <div class="box-title">
+                    24 Saatlik Sıcaklık
+                </div>
+
+
+                <div
+                    id="temperatureChart"
+                    class="temperature-chart"
+                ></div>
+
+            </section>
 
             </div>
 
@@ -546,88 +642,12 @@
 
                 </div>
 
-                <div class="lifestyle-activities">
-                    <div class="lifestyle-activities-header">
-                        <h4>Açık Hava & Günlük Yaşam Endeksi</h4>
-                        <span>10 puan üzerinden</span>
-                    </div>
-
-                    <div class="activities-grid">
-
-                        <div class="activity-card">
-                            <div class="activity-header">
-                                <span class="activity-icon">🏃‍♂️</span>
-                                <div class="activity-title-group">
-                                    <strong>Koşu & Açık Hava Sporu</strong>
-                                    <small id="actRunningTip">Değerlendiriliyor…</small>
-                                </div>
-                                <span id="actRunningScore" class="activity-score">--/10</span>
-                            </div>
-                            <div class="activity-bar-track">
-                                <div id="actRunningBar" class="activity-bar-fill"></div>
-                            </div>
-                        </div>
-
-                        <div class="activity-card">
-                            <div class="activity-header">
-                                <span class="activity-icon">🚗</span>
-                                <div class="activity-title-group">
-                                    <strong>Araba Yıkama</strong>
-                                    <small id="actCarWashTip">Değerlendiriliyor…</small>
-                                </div>
-                                <span id="actCarWashScore" class="activity-score">--/10</span>
-                            </div>
-                            <div class="activity-bar-track">
-                                <div id="actCarWashBar" class="activity-bar-fill"></div>
-                            </div>
-                        </div>
-
-                        <div class="activity-card">
-                            <div class="activity-header">
-                                <span class="activity-icon">🧺</span>
-                                <div class="activity-title-group">
-                                    <strong>Çamaşır Kurutma</strong>
-                                    <small id="actLaundryTip">Değerlendiriliyor…</small>
-                                </div>
-                                <span id="actLaundryScore" class="activity-score">--/10</span>
-                            </div>
-                            <div class="activity-bar-track">
-                                <div id="actLaundryBar" class="activity-bar-fill"></div>
-                            </div>
-                        </div>
-
-                        <div class="activity-card">
-                            <div class="activity-header">
-                                <span class="activity-icon">🪟</span>
-                                <div class="activity-title-group">
-                                    <strong>Ev Havalandırma</strong>
-                                    <small id="actVentilationTip">Değerlendiriliyor…</small>
-                                </div>
-                                <span id="actVentilationScore" class="activity-score">--/10</span>
-                            </div>
-                            <div class="activity-bar-track">
-                                <div id="actVentilationBar" class="activity-bar-fill"></div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+                
 
             </section>
 
 
-            <section class="weather-box minute-rain-box" data-mobile-tab-panel="general" aria-labelledby="minuteRainTitle">
-                <div class="minute-rain-heading">
-                    <div>
-                        <div class="box-title" id="minuteRainTitle">Yakın Saatlerde Yağış</div>
-                        <p class="minute-rain-subtitle">Önümüzdeki 2 saat · 15 dakikalık tahmin adımları</p>
-                    </div>
-                    <span class="minute-rain-badge">🌧️ Kısa vadeli</span>
-                </div>
-                <p id="minuteRainSummary" class="minute-rain-summary" aria-live="polite">Tahmin yükleniyor…</p>
-                <div id="minuteRainTimeline" class="minute-rain-timeline" aria-label="Önümüzdeki iki saatin yağış tahmini"></div>
-                <p class="minute-rain-note">Tahmin aralığı ve ayrıntı seviyesi konuma göre değişebilir.</p>
-            </section>
+
 
             <!-- =================================================
                  ATMOSFER
@@ -849,20 +869,6 @@
             <!-- =================================================
                  SICAKLIK GRAFİĞİ
             ================================================== -->
-
-            <section class="weather-box temperature-chart-box" data-mobile-tab-panel="forecast">
-
-                <div class="box-title">
-                    24 Saatlik Sıcaklık
-                </div>
-
-
-                <div
-                    id="temperatureChart"
-                    class="temperature-chart"
-                ></div>
-
-            </section>
 
 
             <!-- =================================================
@@ -1205,7 +1211,7 @@
     ></script>
 
 
-    <script src="script.js?v=weather-mobile-tabs-20261002"></script>
+    <script src="script.js?v=weather-dashboard-tabs-20261208"></script>
    
     <div id="globeModal" class="globe-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="globeTitle">
         <section class="globe-dialog">
