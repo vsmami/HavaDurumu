@@ -92,7 +92,7 @@ function formatTemperature(value) {
     const converted = temperatureUnit === "fahrenheit"
         ? numericValue * 9 / 5 + 32
         : numericValue;
-    return `${converted.toFixed(1)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
+    return `${converted < 0 ? "− " : ""}${Math.abs(converted).toFixed(1)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
 }
 
 function formatWindSpeed(value) {
