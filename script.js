@@ -91,7 +91,10 @@ function formatTemperature(value) {
     const converted = temperatureUnit === "fahrenheit"
         ? numericValue * 9 / 5 + 32
         : numericValue;
-    return `${Math.round(converted)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
+    const rounded = Math.sign(converted) * Math.round((Math.abs(converted) + Number.EPSILON) * 10) / 10;
+    const normalized = Number(rounded.toFixed(1));
+    const displayValue = Number.isInteger(normalized) ? String(normalized) : normalized.toFixed(1);
+    return `${displayValue}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
 }
 
 function formatWindSpeed(value) {
