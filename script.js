@@ -92,7 +92,7 @@ function formatTemperature(value) {
     const converted = temperatureUnit === "fahrenheit"
         ? numericValue * 9 / 5 + 32
         : numericValue;
-    return `${Math.round(converted)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
+    return `${converted.toFixed(1)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
 }
 
 function formatWindSpeed(value) {
@@ -101,7 +101,7 @@ function formatWindSpeed(value) {
     const converted = windSpeedUnit === "mph"
         ? numericValue / 1.609344
         : numericValue;
-    return `${Math.round(converted)} ${windSpeedUnit === "mph" ? "mil/sa" : "km/sa"}`;
+    return `${converted.toFixed(1)} ${windSpeedUnit === "mph" ? "mil/sa" : "km/sa"}`;
 }
 
 function initializeUnitPreferences() {
