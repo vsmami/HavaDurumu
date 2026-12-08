@@ -5570,3 +5570,30 @@ body.night .footer-text a:hover {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* Dar ekranda Genel sekmesindeki iç grid tek sütunda kalmalı. */
+@media (max-width: 760px) {
+    #weatherContent .main-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #weatherContent .main-grid > .lifestyle-activities-box {
+        grid-column: 1 / -1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .lifestyle-activities-box .activities-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .lifestyle-activities-box .activity-card,
+    .lifestyle-activities-box .activity-header,
+    .lifestyle-activities-box .activity-title-group {
+        min-width: 0;
+    }
+
+    .lifestyle-activities-box .activity-title-group strong,
+    .lifestyle-activities-box .activity-title-group small {
+        overflow-wrap: anywhere;
+    }
+}

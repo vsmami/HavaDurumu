@@ -1,4 +1,3 @@
-
 /* =========================================================
    GENEL DEĞİŞKENLER
 ========================================================= */
@@ -92,7 +91,7 @@ function formatTemperature(value) {
     const converted = temperatureUnit === "fahrenheit"
         ? numericValue * 9 / 5 + 32
         : numericValue;
-    return `${converted < 0 ? "− " : ""}${Math.abs(converted).toFixed(1)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
+    return `${Math.round(converted)}°${temperatureUnit === "fahrenheit" ? "F" : "C"}`;
 }
 
 function formatWindSpeed(value) {
@@ -101,7 +100,7 @@ function formatWindSpeed(value) {
     const converted = windSpeedUnit === "mph"
         ? numericValue / 1.609344
         : numericValue;
-    return `${converted.toFixed(1)} ${windSpeedUnit === "mph" ? "mil/sa" : "km/sa"}`;
+    return `${Math.round(converted)} ${windSpeedUnit === "mph" ? "mil/sa" : "km/sa"}`;
 }
 
 function initializeUnitPreferences() {
@@ -678,6 +677,11 @@ function initializeCityAutocomplete() {
    KONUMUMU KULLAN
 ========================================================= */
 function getMyLocation() {
+    if (window.isSecureContext === false) {
+        alert("Konum özelliği güvenli bağlantı (HTTPS) gerektirir. Telefonda yerel ağ adresiyle HTTP yerine HTTPS kullan.");
+        return;
+    }
+
     if (!navigator.geolocation) {
         alert("Tarayıcın konum özelliğini desteklemiyor.");
         return;
@@ -5482,6 +5486,8 @@ function initializeWeatherColor() {
     box.id =
         "weatherColorBox";
 
+    box.dataset.mobileTabPanel = "general";
+
     box.innerHTML = `
         <div class="weather-color-card">
 
@@ -5606,6 +5612,10 @@ function initializeWeatherColor() {
     weatherContent.appendChild(
         box
     );
+if (window.matchMedia("(max-width: 760px)").matches) {
+    box.classList.add("mobile-tab-panel");
+}
+    updateWeatherSectionTab();
 
     weatherColorInitialized =
         true;
@@ -6011,6 +6021,58 @@ function updateAllNewWeatherFeatures(data) {
     // Bu, gönderilen dosyalarda tanımlı olan ek hava özelliğidir.
     updateWeatherColor(weather);
 }
+
+let activeWeatherSection = "general";
+
+function updateWeatherSectionTab() {
+    const dashboard = document.getElementById("weatherContent");
+    if (!dashboard) return;
+
+    dashboard.dataset.activeSection = activeWeatherSection;
+
+    dashboard.querySelectorAll("[data-mobile-tab-panel]").forEach(panel => {
+        const visibleTabs = panel.dataset.mobileTabPanel.split(/\s+/);
+        panel.classList.toggle(
+            "mobile-tab-hidden",
+            !visibleTabs.includes(activeWeatherSection)
+        );
+    });
+
+    document.querySelectorAll("#mobileWeatherTabs [data-mobile-tab]").forEach(button => {
+        const isActive = button.dataset.mobileTab === activeWeatherSection;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    if (activeWeatherSection === "map" && weatherMap) {
+        requestAnimationFrame(() => weatherMap?.invalidateSize(true));
+    }
+}
+
+function initializeWeatherSectionTabs() {
+    const tabs = document.getElementById("mobileWeatherTabs");
+    if (!tabs) return;
+
+    if (tabs.dataset.tabsInitialized !== "true") {
+        tabs.querySelectorAll("[data-mobile-tab]").forEach(button => {
+            button.addEventListener("click", event => {
+                event.preventDefault();
+                activeWeatherSection = button.dataset.mobileTab;
+                updateWeatherSectionTab();
+            });
+        });
+
+        const breakpoint = window.matchMedia("(max-width: 760px)");
+        breakpoint.addEventListener("change", updateWeatherSectionTab);
+        tabs.dataset.tabsInitialized = "true";
+    }
+
+    updateWeatherSectionTab();
+}
+
+// Sekme çubuğu script yüklenirken zaten DOM'daysa anında bağla;
+// DOMContentLoaded içindeki ikinci çağrı güvenli şekilde tekrarlanabilir.
+initializeWeatherSectionTabs();
 
 /* =========================================================
    3D GLOBE
@@ -6455,6 +6517,7 @@ document.addEventListener(
 
         initializeUnitPreferences();
         initializeFavoriteCities();
+        initializeWeatherSectionTabs();
  
         try { 
             initializeCityAutocomplete(); 
@@ -6549,286 +6612,3 @@ document.addEventListener(
         }, 800); 
     } 
 ); 
-
-/* =========================================================
-MOBİL SEKME SİSTEMİ
-Sadece 760px ve altındaki ekranlarda çalışır.
-Masaüstüne dokunmaz.
-========================================================= */
-
-(function initMobileTabs() {
-
-
-function setupMobileTabs() {
-
-    const dashboard = document.getElementById("weatherContent");
-
-    if (!dashboard) return;
-
-    /* Daha önce oluşturulduysa tekrar oluşturma */
-    if (document.getElementById("mobileTabs")) return;
-
-    const tabs = document.createElement("div");
-
-    tabs.id = "mobileTabs";
-    tabs.className = "mobile-tabs";
-
-    tabs.innerHTML = `
-        <button class="mobile-tab active" data-tab="general">
-            ☀️ Genel
-        </button>
-
-        <button class="mobile-tab" data-tab="forecast">
-            📅 Tahmin
-        </button>
-
-        <button class="mobile-tab" data-tab="atmosphere">
-            🌫️ Atmosfer
-        </button>
-
-        <button class="mobile-tab" data-tab="wind">
-            💨 Rüzgâr
-        </button>
-
-        <button class="mobile-tab" data-tab="sun">
-            🌅 Güneş & Ay
-        </button>
-
-        <button class="mobile-tab" data-tab="map">
-            🗺️ Harita
-        </button>
-    `;
-
-    /*
-     * Sekmeleri şehir başlığının hemen altına koy.
-     */
-    const cityTitle = dashboard.querySelector(".city-title");
-
-    if (cityTitle) {
-        cityTitle.insertAdjacentElement("afterend", tabs);
-    } else {
-        dashboard.prepend(tabs);
-    }
-
-    /*
-     * Ana bölümleri bul
-     */
-    const currentBox = dashboard.querySelector(".current-box");
-    const forecastBox = dashboard.querySelector(".forecast-box");
-
-    const lifestyleBox = dashboard.querySelector(".lifestyle-box");
-    const minuteRainBox = dashboard.querySelector(".minute-rain-box");
-
-    const atmosphereBox = dashboard.querySelector(".atmosphere-box");
-    const windBox = dashboard.querySelector(".wind-box");
-
-    const temperatureChartBox =
-        dashboard.querySelector(".temperature-chart-box");
-
-    const hourlyBox =
-        dashboard.querySelector(".hourly-box");
-
-    const sunBox =
-        dashboard.querySelector(".sun-box");
-
-    const moonBox =
-        dashboard.querySelector(".moon-box");
-
-    const mapBox =
-        dashboard.querySelector(".map-box");
-
-    const radarBox =
-        dashboard.querySelector(".rain-radar-box");
-
-    const weatherColorBox =
-        dashboard.querySelector("#weatherColorBox");
-
-    const alertsBox =
-        dashboard.querySelector("#weatherAlertsContainer");
-
-
-    /*
-     * Sekmelere ait bölümleri belirle
-     */
-    const sections = {
-
-        general: [
-            currentBox,
-            lifestyleBox,
-            minuteRainBox,
-            alertsBox,
-            weatherColorBox
-        ],
-
-        forecast: [
-            forecastBox,
-            temperatureChartBox,
-            hourlyBox
-        ],
-
-        atmosphere: [
-            atmosphereBox
-        ],
-
-        wind: [
-            windBox
-        ],
-
-        sun: [
-            sunBox,
-            moonBox
-        ],
-
-        map: [
-            mapBox,
-            radarBox
-        ]
-    };
-
-
-    /*
-     * Tüm bölümleri gizle
-     */
-    function hideAllSections() {
-
-        Object.values(sections).flat().forEach(section => {
-
-            if (!section) return;
-
-            section.classList.remove("mobile-section-visible");
-            section.classList.add("mobile-section-hidden");
-
-        });
-    }
-
-
-    /*
-     * Seçilen sekmeyi göster
-     */
-    function showTab(tabName) {
-
-        hideAllSections();
-
-        const selectedSections = sections[tabName] || [];
-
-        selectedSections.forEach(section => {
-
-            if (!section) return;
-
-            section.classList.remove("mobile-section-hidden");
-            section.classList.add("mobile-section-visible");
-
-        });
-
-        /*
-         * Aktif buton
-         */
-        tabs.querySelectorAll(".mobile-tab").forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                button.dataset.tab === tabName
-            );
-
-        });
-
-        /*
-         * Sayfanın ilgili bölümüne yumuşak dönüş
-         */
-        tabs.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    }
-
-
-    /*
-     * Butonlara tıklama
-     */
-    tabs.querySelectorAll(".mobile-tab").forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            showTab(button.dataset.tab);
-
-        });
-
-    });
-
-
-    /*
-     * Başlangıçta Genel sekmesi
-     */
-    showTab("general");
-
-
-    /*
-     * Masaüstünde hiçbir bölümü gizleme.
-     * Ekran tekrar büyürse eski PC görünümüne dön.
-     */
-    function checkScreenSize() {
-
-        const isMobile = window.matchMedia(
-            "(max-width: 760px)"
-        ).matches;
-
-        if (isMobile) {
-
-            tabs.style.display = "flex";
-
-            const activeButton =
-                tabs.querySelector(".mobile-tab.active");
-
-            showTab(
-                activeButton
-                    ? activeButton.dataset.tab
-                    : "general"
-            );
-
-        } else {
-
-            tabs.style.display = "none";
-
-            Object.values(sections).flat().forEach(section => {
-
-                if (!section) return;
-
-                section.classList.remove(
-                    "mobile-section-hidden",
-                    "mobile-section-visible"
-                );
-
-            });
-
-        }
-
-    }
-
-    window.addEventListener(
-        "resize",
-        checkScreenSize
-    );
-
-    checkScreenSize();
-
-}
-
-
-/*
- * Sayfa tamamen hazır olduğunda çalıştır.
- */
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        setupMobileTabs
-    );
-
-} else {
-
-    setupMobileTabs();
-
-}
-
-
-})();
